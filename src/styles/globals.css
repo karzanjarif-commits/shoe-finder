@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== DARK / LIGHT THEME ===== */
+:root,
+[data-theme="light"] {
+  --bg: #f0efeb;
+  --fog-color: #e0e0e0;
+  --topo-color: #e0e0e0;
+  --header-text: #111111;
+  --header-sub: #555555;
+  --ui-bg: rgba(255, 255, 255, 0.72);
+  --ui-border: rgba(0, 0, 0, 0.1);
+  --ui-text: #111111;
+  --ui-text-muted: rgba(0, 0, 0, 0.4);
+  --tab-active-bg: #111111;
+  --tab-active-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #0f0f0f;
+  --fog-color: #1a1a1a;
+  --topo-color: #2a2a2a;
+  --header-text: #f0f0f0;
+  --header-sub: #888888;
+  --ui-bg: rgba(20, 20, 20, 0.85);
+  --ui-border: rgba(255, 255, 255, 0.1);
+  --ui-text: #f0f0f0;
+  --ui-text-muted: rgba(255, 255, 255, 0.35);
+  --tab-active-bg: #f0f0f0;
+  --tab-active-text: #0f0f0f;
+}
+
+body {
+  background: var(--bg) !important;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== DARK MODE CANVAS ===== */
+[data-theme="dark"] body {
+  background: #0f0f0f !important;
+  color: #f0f0f0;
+}
+
+[data-theme="dark"] canvas {
+  background: #0f0f0f !important;
+}
